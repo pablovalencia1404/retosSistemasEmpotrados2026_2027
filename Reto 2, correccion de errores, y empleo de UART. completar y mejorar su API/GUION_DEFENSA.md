@@ -31,17 +31,17 @@ Enseña `ANALISIS.md`, el historial y la diferencia entre diagnóstico por lectu
 
 ## 11–16 min: demostración y pruebas
 
-1. Enseña la compilación con `simulacion/compilar.ps1` y el proyecto `simulacion/reto2.uvproj`. Abrir la ventana UART #2 para UART1 o UART #1 para UART0 y ejecutar con F5. Puede aparecer el aviso de modo de evaluación de Keil.
-2. Mostrar el arranque y el contador en la ventana UART. Explicar que se cargaron las 12 combinaciones UART0/UART1 × seis velocidades y se observó el texto de inicio.
-3. Mostrar Peripherals > UART > UART1, donde Keil mostró para 57600 los valores DLL=7, FDR=0x76 y Baudrate=57691. No presentar esto como una medida de osciloscopio o receptor físico.
-4. Para recepción, salir de Debug, ejecutar `./simulacion/compilar.ps1 -Uart 1 -Baudios 9600 -Recepcion`, volver a Debug y ejecutar. En Command introducir `S1IN = 0x41`; la ventana UART #2 devuelve `[RX:A]`. Para UART0 se usaron `-Uart 0`, `S0IN = 0x42` y UART #1, con resultado `[RX:B]`. La prueba de recepción usa un programa separado, no cambia el comportamiento de la aplicación original.
+1. Abre `simulacion/reto2.uvproj` en Keil y compila con F7. ARMCC V5.06 update 6 compila el proyecto principal con cero errores y cero avisos tras especificar `Reset_Handler` como punto de entrada. La simulación previa mostró la salida de UART1 a 9600 en UART #2. Puede aparecer el aviso de evaluación de Keil.
+2. Para la matriz UART0/UART1 × seis velocidades, explica que se generaron ejecutables con `simulacion/compilar.ps1` usando Clang y se cargaron en el simulador de Keil; se observó el texto de inicio. No atribuyas esos 12 binarios al compilador ARMCC.
+3. Para la imagen UART1 a 57600 generada con `simulacion/compilar.ps1` y cargada en Keil, mostrar Peripherals > UART > UART1: DLL=7, FDR=0x76 y Baudrate=57691. No presentar esto como una medida de osciloscopio o receptor físico.
+4. Para la recepción nativa con ARMCC, abre `simulacion/reto2_rx.uvproj`, compila con F7, inicia Debug, ejecuta con F5 y abre UART #2. En Command introduce `S1IN = 0x41` y después `S1IN = 0x42`; aparecen `[RX:A]` y `[RX:B]`. Para UART0, la prueba anterior con Clang y el simulador de Keil usó `S0IN = 0x42` y UART #1, con resultado `[RX:B]`. Es un programa separado y no cambia la aplicación del reto.
 5. Las pruebas automáticas de `tests/test_uart.c` usan memoria como registros ficticios. Cubren 24 configuraciones y errores, pero no simulan el periférico real ni demuestran tiempos eléctricos. Enseñar el comando reproducible de `IMPLEMENTACION.md`.
 
-Ten preparado el ejecutable compilado antes de la defensa y ensaya la navegación. Tras la prueba de recepción, volver a compilar sin `-Recepcion` para recuperar el programa del reto.
+Ten preparados ambos proyectos y ensaya la navegación. Tras la prueba RX, abre `simulacion/reto2.uvproj` para volver a la aplicación principal.
 
 ## 16–18 min: dificultades y límites
 
-La velocidad depende tanto de la frecuencia del reloj como del divisor; fijar un número sin conocer la frecuencia puede fallar. El simulador permitió ejecutar el código ARM y comprobar el flujo; la ventana serie no es un receptor físico independiente. Keil mostró además un problema de codificación de acentos. No hay placa disponible: no se han probado el cable, los niveles RS232, los márgenes de reloj reales ni una comunicación física. La recepción simulada solo se ha comprobado a 9600 en UART0 y UART1. UART2 y UART3 se han verificado mediante configuración y pruebas de registros ficticios, no por una conexión real.
+La velocidad depende tanto de la frecuencia del reloj como del divisor; fijar un número sin conocer la frecuencia puede fallar. El simulador permitió ejecutar el código ARM y comprobar el flujo; la ventana serie no es un receptor físico independiente. Keil mostró además un problema de codificación de acentos. No hay placa disponible: no se han probado el cable, los niveles RS232, los márgenes de reloj reales ni una comunicación física. La recepción se comprobó a 9600 en UART1 con ARMCC nativo y en UART0 con un ejecutable Clang cargado en Keil. UART2 y UART3 se han verificado mediante configuración y pruebas de registros ficticios, no por una conexión real.
 
 ## 18–20 min: preguntas previsibles
 
