@@ -2,6 +2,13 @@
 #include "lpc2378.h" 
 #include "uart.h"
 
+// Se puede cambiar al compilar: -DDEMO_UART=0 -DDEMO_BAUD=115200
+#ifndef DEMO_UART
+#define DEMO_UART 1u
+#endif
+#ifndef DEMO_BAUD
+#define DEMO_BAUD 9600u
+#endif
 volatile uint8_t flags;
 
 const char* uint8_tToString(uint8_t number)
@@ -77,8 +84,20 @@ void fiq_handler_c(void)
     }
 }
 
+// El cristal de la MCB2370 es de 12 MHz. Tras reset el PLL está desconectado.
+static void clock_init(void)
+{
+    volatile uint32_t *scs = (volatile uint32_t *)0xE01FC1A0u;
+    volatile uint32_t *clksrcsel = (volatile uint32_t *)0xE01FC10Cu;
+    *scs |= (1u << 5);                 // Habilitar oscilador principal.
+    while ((*scs & (1u << 6)) == 0u) {} // Esperar estabilización.
+    *clksrcsel = 1u;                    // Cristal, sin PLL.
+}
+
 int main(void)
 {
+
+    clock_init();
 
     PINSEL4 &= ~(0b1100001111111111111111);
     PINSEL4 |= (1u << 20);
@@ -90,7 +109,7 @@ int main(void)
     PINMODE4 &= ~(3u << 20);
 
     lpc_uart myUart1;
-    uint8_t err = uart_init(1, 9600, &myUart1);
+    uint8_t err = uart_init(DEMO_UART, DEMO_BAUD, &myUart1);
     if(err == ERR_UART_OK)
     {
         FIO2SET0 = (1u << 0);
@@ -115,7 +134,7 @@ int main(void)
     
     PCLKSEL0 &= ~(1u << 3);
     PCLKSEL0 |= (1u << 2);
-    T0PR = 3999u;
+    T0PR = 11999u; // Mantener 1 ms por cuenta con PCLK=12 MHz.
     T0MR0 = 5000;
     T0MCR = 3u;
     T0IR = 0xFFu;
