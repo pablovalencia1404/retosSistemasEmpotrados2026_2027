@@ -410,19 +410,34 @@
             <ScatterFile></ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
-            <Misc></Misc>
+            <Misc>--entry=Reset_Handler</Misc>
             <LinkerInputFile></LinkerInputFile>
             <DisabledWarnings></DisabledWarnings>
           </LDads>
         </TargetArmAds>
       </TargetOption>
       <Groups>
-  <Group><GroupName>Fuentes</GroupName><Files>
-    <File><FileName>main.c</FileName><FileType>1</FileType><FilePath>..\main.c</FilePath></File>
-    <File><FileName>uart.c</FileName><FileType>1</FileType><FilePath>..\uart.c</FilePath></File>
-    <File><FileName>startup.S</FileName><FileType>2</FileType><FilePath>..\startup.S</FilePath></File>
-  </Files></Group>
-</Groups>
+        <Group>
+          <GroupName>Fuentes</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_keil.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>startup_keil.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+      </Groups>
     </Target>
     <Target>
       <TargetName>LPC2378 Flash</TargetName>
@@ -828,19 +843,34 @@
             <ScatterFile></ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
-            <Misc></Misc>
+            <Misc>--entry=Reset_Handler</Misc>
             <LinkerInputFile></LinkerInputFile>
             <DisabledWarnings></DisabledWarnings>
           </LDads>
         </TargetArmAds>
       </TargetOption>
       <Groups>
-  <Group><GroupName>Fuentes</GroupName><Files>
-    <File><FileName>main.c</FileName><FileType>1</FileType><FilePath>..\main.c</FilePath></File>
-    <File><FileName>uart.c</FileName><FileType>1</FileType><FilePath>..\uart.c</FilePath></File>
-    <File><FileName>startup.S</FileName><FileType>2</FileType><FilePath>..\startup.S</FilePath></File>
-  </Files></Group>
-</Groups>
+        <Group>
+          <GroupName>Fuentes</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_keil.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>startup_keil.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+      </Groups>
     </Target>
   </Targets>
 

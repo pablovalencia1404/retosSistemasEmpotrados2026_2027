@@ -99,7 +99,7 @@ int main(void)
 
     clock_init();
 
-    PINSEL4 &= ~(0b1100001111111111111111);
+    PINSEL4 &= ~(0x0030FFFFu);
     PINSEL4 |= (1u << 20);
 
 
