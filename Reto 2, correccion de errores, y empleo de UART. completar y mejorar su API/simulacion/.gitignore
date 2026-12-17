@@ -1,0 +1,4 @@
+build/
+*.uvopt
+*.uvgui.*
+*.uvguix.*

@@ -125,7 +125,7 @@ int main(void)
     else
         FIO2SET0 = (1u << 3);
     if(myUart1.configured)
-        uart_print(&myUart1, "hola, versión 2!\r\n");
+        uart_print(&myUart1, "hola, version 2!\r\n");
 
     EXTMODE |= (1u << 0);
     EXTPOLAR &= ~(1u << 0);
@@ -153,7 +153,7 @@ int main(void)
         PCON |= (1u << 0);
 
         if (flags & (1u << 0))
-            uart_print(&myUart1, "botón pulsado!\r\n ");
+            uart_print(&myUart1, "boton pulsado!\r\n ");
         else
             uart_print(&myUart1, "tiempo expirado!\r\n "); 
         counter++;

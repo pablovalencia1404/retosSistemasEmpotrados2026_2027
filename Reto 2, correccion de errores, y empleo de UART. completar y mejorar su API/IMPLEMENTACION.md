@@ -19,8 +19,22 @@ La prueba usa páginas de memoria como registros ficticios y comprueba 24 config
 
 ## Pendiente
 
-- Ejecutar en Keil la aplicación y comprobar salida de UART0 y UART1 en las seis velocidades. La aplicación abrió pero el control de su ventana falló durante la configuración; no se ha observado salida serie.
+- Comprobar la recepción en el simulador y, si se dispone de placa, verificar la comunicación eléctrica y las seis velocidades con un receptor serie.
 - La placa física no está disponible. Las pruebas eléctricas RS232 y el funcionamiento sobre hardware real quedan sin verificar.
 - Preparar y ensayar la defensa, y publicar el repositorio en un servidor antes de compartirlo con el profesor.
 
 Referencias: manual UM10211 del LPC23xx y especificaciones MCB2300 de Keil (cristal 12 MHz): https://www.keil.com/arm/mcb2300/specs.asp .
+
+## Simulación en Keil µVision
+
+Se cargaron y ejecutaron 12 ejecutables ARM, correspondientes a UART0 y UART1 con las seis velocidades del enunciado. En la ventana UART #1 para UART0 y UART #2 para UART1 se observó el texto de arranque. En varias ejecuciones también se observaron los mensajes del temporizador y el incremento del contador. Para UART1 configurada a 57600, el visor del periférico mostró DLL=7, FDR=0x76 y Baudrate=57691. La ventana serie es interna al simulador: mostrar texto no demuestra por sí solo la tolerancia de una conexión serie física ni verifica el receptor.
+
+Durante la prueba se vio `versiÃ³n`: los mensajes con UTF-8 no coincidían con la codificación de la ventana serie. Se han dejado en ASCII para que sean legibles también en terminales sencillos; el mensaje corregido se observó en la simulación.
+
+Para reproducir la simulación se incluyen `simulacion/reto2.uvproj` y `simulacion/compilar.ps1`. Se ha comprobado la apertura de este proyecto, la carga del ejecutable generado para UART1 a 9600 y la salida del contador en Keil. Desde PowerShell, en la carpeta del reto:
+
+```powershell
+.\simulacion\compilar.ps1 -Uart 1 -Baudios 115200
+```
+
+El script usa `clang.exe` y `ld.lld.exe` ya instalados y genera `simulacion/build/reto2.axf`. Abrir `simulacion/reto2.uvproj` en Keil, iniciar Debug (Ctrl+F5), abrir View > Serial Windows > UART #1 para UART0 o UART #2 para UART1 y ejecutar con F5. Para cambiar configuración hay que salir de Debug, volver a compilar y entrar de nuevo. Los artefactos generados quedan fuera de Git.
