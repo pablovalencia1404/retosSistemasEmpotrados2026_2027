@@ -7,6 +7,12 @@
 #ifndef DEMO_BAUD
 #define DEMO_BAUD 9600u
 #endif
+
+// El test no habilita interrupciones, pero el startup Keil comparte las
+// referencias a los manejadores con la aplicación principal.
+void irq_handler_c(void) { }
+void fiq_handler_c(void) { for (;;) { } }
+
 int main(void)
 {
     volatile uint32_t *scs = (volatile uint32_t *)0xE01FC1A0u;
