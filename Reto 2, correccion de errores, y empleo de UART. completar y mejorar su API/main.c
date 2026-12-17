@@ -6,7 +6,7 @@ volatile uint8_t flags;
 
 const char* uint8_tToString(uint8_t number)
 {
-    static char sNumber[3];
+    static char sNumber[4];
     if(number >= 100)
     {
         sNumber[0] = (number / 100) + '0';
@@ -16,7 +16,8 @@ const char* uint8_tToString(uint8_t number)
         else
             sNumber[1] = '0'; 
         number %= 10;
-        sNumber[2] = number + '0'; 
+        sNumber[2] = number + '0';
+        sNumber[3] = 0;
     }
     else if(number >= 10)
     {
