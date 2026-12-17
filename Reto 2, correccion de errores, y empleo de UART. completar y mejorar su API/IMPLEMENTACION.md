@@ -19,7 +19,7 @@ La prueba usa páginas de memoria como registros ficticios y comprueba 24 config
 
 ## Pendiente
 
-- Comprobar la recepción en el simulador y, si se dispone de placa, verificar la comunicación eléctrica y las seis velocidades con un receptor serie.
+- Si se dispone de placa, verificar la comunicación eléctrica y las seis velocidades con un receptor serie físico.
 - La placa física no está disponible. Las pruebas eléctricas RS232 y el funcionamiento sobre hardware real quedan sin verificar.
 - Preparar y ensayar la defensa, y publicar el repositorio en un servidor antes de compartirlo con el profesor.
 
@@ -38,3 +38,14 @@ Para reproducir la simulación se incluyen `simulacion/reto2.uvproj` y `simulaci
 ```
 
 El script usa `clang.exe` y `ld.lld.exe` ya instalados y genera `simulacion/build/reto2.axf`. Abrir `simulacion/reto2.uvproj` en Keil, iniciar Debug (Ctrl+F5), abrir View > Serial Windows > UART #1 para UART0 o UART #2 para UART1 y ejecutar con F5. Para cambiar configuración hay que salir de Debug, volver a compilar y entrar de nuevo. Los artefactos generados quedan fuera de Git.
+### Prueba de recepción
+
+Se compiló `simulacion/prueba_rx.c` para UART1 a 9600 y se ejecutó en Keil; en la ventana Command se introdujo `S1IN = 0x41` y en UART #2 se observó `[RX:A]`. Se repitió para UART0 con `S0IN = 0x42` y en UART #1 se observó `[RX:B]`. Es una prueba de un byte en cada puerto a 9600 baudios, no una prueba de recepción a todas las velocidades ni de una conexión eléctrica.
+
+Para reproducirla, salir de depuración y compilar:
+
+```powershell
+.\simulacion\compilar.ps1 -Uart 1 -Baudios 9600 -Recepcion
+```
+
+Iniciar Debug, abrir UART #2, ejecutar con F5 y escribir `S1IN = 0x41` en la ventana Command. Para UART0, sustituir `-Uart 1` por `-Uart 0`, abrir UART #1 y usar `S0IN = 0x42`. Para recuperar la aplicación original, repetir la compilación sin `-Recepcion`.
