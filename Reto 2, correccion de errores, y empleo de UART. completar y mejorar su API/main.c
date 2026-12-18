@@ -84,7 +84,7 @@ void fiq_handler_c(void)
     }
 }
 
-// El cristal de la MCB2370 es de 12 MHz. Tras reset el PLL está desconectado.
+// La MCB2370 (MCB2300 con LPC2378) monta un cristal de 12 MHz; no se activa el PLL.
 static void clock_init(void)
 {
     volatile uint32_t *scs = (volatile uint32_t *)0xE01FC1A0u;
@@ -108,8 +108,8 @@ int main(void)
 
     PINMODE4 &= ~(3u << 20);
 
-    lpc_uart myUart1;
-    uint8_t err = uart_init(DEMO_UART, DEMO_BAUD, &myUart1);
+    lpc_uart uart;
+    uint8_t err = uart_init(DEMO_UART, DEMO_BAUD, &uart);
     if(err == ERR_UART_OK)
     {
         FIO2SET0 = (1u << 0);
@@ -124,8 +124,8 @@ int main(void)
     }
     else
         FIO2SET0 = (1u << 3);
-    if(myUart1.configured)
-        uart_print(&myUart1, "hola, version 2!\r\n");
+    if(uart.configured)
+        uart_print(&uart, "hola, version 2!\r\n");
 
     EXTMODE |= (1u << 0);
     EXTPOLAR &= ~(1u << 0);
@@ -149,19 +149,19 @@ int main(void)
     T0TCR = 1u;
     while(1)
     {
-        uart_print(&myUart1, "me voy a dormir! \r\n");
+        uart_print(&uart, "me voy a dormir! \r\n");
         PCON |= (1u << 0);
 
         if (flags & (1u << 0))
-            uart_print(&myUart1, "boton pulsado!\r\n ");
+            uart_print(&uart, "boton pulsado!\r\n ");
         else
-            uart_print(&myUart1, "tiempo expirado!\r\n "); 
+            uart_print(&uart, "tiempo expirado!\r\n ");
         counter++;
         FIO2CLR0 = ~counter; 
         FIO2SET0 = counter;
-        uart_print(&myUart1, "printing number: ");
-        uart_print(&myUart1, uint8_tToString(counter));
-        uart_print(&myUart1, "\r\n");
+        uart_print(&uart, "printing number: ");
+        uart_print(&uart, uint8_tToString(counter));
+        uart_print(&uart, "\r\n");
         flags = 0;
     }
     return 0;

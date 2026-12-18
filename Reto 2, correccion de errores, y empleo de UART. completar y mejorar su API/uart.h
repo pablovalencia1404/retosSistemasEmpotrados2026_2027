@@ -10,7 +10,7 @@ typedef struct lpcUart {
     uint32_t bauds;
 } lpc_uart;
 
-// Requiere CCLK = 12 MHz (cristal de la MCB2370), sin PLL.
+// Requiere CCLK = 12 MHz, como en la MCB2370 con LPC2378.
 uint8_t uart_init(uint8_t uartId, uint32_t bauds, lpc_uart *myUart);
 // Devuelve 1 al recibir un byte, 0 si no hay datos o los argumentos no son válidos.
 uint8_t uart_try_getChar(lpc_uart *myUart, uint8_t *value);
